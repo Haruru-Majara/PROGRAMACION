@@ -1,4 +1,4 @@
-package ejercicios;
+package practica1;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -19,7 +19,7 @@ import java.util.Scanner;
  * una excepción propia DistintivoErroneoException.
  * */
 
-public class Ejercicio5b {
+public class Ejercicio5 {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
@@ -33,29 +33,28 @@ public class Ejercicio5b {
 		do {
 			System.out.println("VEHÍCULO "+vehiculo);
 			System.out.println(" ");
-			
-			System.out.println("Anota distintivo (0,E,C,B): ");
-			distintivo=Character.toUpperCase(sc.nextLine().charAt(0));
-			
-			if(distintivo=='F')
-				break;
-			
 			do {
-				System.out.println(" ");
 				try {
 					System.out.println("Anota kilómetros: ");
 					kms=sc.nextInt();
-					System.out.println("Las emisiones que se han hecho han sido de: "+calcularEmisiones(kms,distintivo));
 					kmsCorrectos=true;
 				}catch(InputMismatchException e) {
 					sc.nextLine();
 					System.out.println("No se esperaba un caracter");
-					continue;
-				}catch(DistintivoErroneoException e) {
-					System.out.println(e.getMessage());
 				}
 			}while(kmsCorrectos==false);
+			
 			sc.nextLine();
+			try {
+				System.out.println("Anota distintivo (0,E,C,B): ");
+				distintivo=Character.toUpperCase(sc.nextLine().charAt(0));
+				
+				if(distintivo=='F')
+					break;
+				System.out.println("Las emisiones que se han hecho han sido de: "+calcularEmisiones(kms,distintivo));
+			}catch(DistintivoErroneoException e) {
+				System.out.println(e.getMessage());
+			}
 			System.out.println(" ");
 			vehiculo++;
 			kmsCorrectos=false;

@@ -10,9 +10,11 @@ public class TodasLasExcepciones {
 		// TODO Auto-generated method stub
 		
 		/**
+		 * EXCEPCIONES:
+		 * ---InputMismatchException: Cuando se espera un numero, pero introducen un caracter o un número con coma o con punto siento un int
+		 * ,necesita una limpieza de buffer para que no ocurra un bucle infinito.
 		 * 
-		 * 
-		 * 
+		 * ---ArithmeticException: Cuando el divisor es 0
 		 * 
 		 * 
 		 * 

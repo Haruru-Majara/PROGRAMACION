@@ -1,4 +1,4 @@
-package ejercicios;
+package practica1;
 
 public class DistintivoErroneoException extends Exception {
 
