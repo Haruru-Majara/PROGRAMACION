@@ -32,7 +32,6 @@ public class Ejercicio2 {
 		
 	}
 	public static boolean validarFecha(String fecha) {
-		LocalDate hoy=LocalDate.now();
 		DateTimeFormatter patron=DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		
 		try {

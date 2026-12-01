@@ -16,7 +16,7 @@ public class TodasLasExcepciones {
 		 * 
 		 * ---ArithmeticException: Cuando el divisor es 0
 		 * 
-		 * 
+		 * ---NullPointerException: Cuando intentas usar un objeto con valor null para trabajar (por ejemplo una fecha)
 		 * 
 		 * 
 		 * 
