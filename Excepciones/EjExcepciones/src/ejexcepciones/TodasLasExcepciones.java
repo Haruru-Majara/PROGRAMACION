@@ -18,7 +18,7 @@ public class TodasLasExcepciones {
 		 * 
 		 * ---NullPointerException: Cuando intentas usar un objeto con valor null para trabajar (por ejemplo una fecha)
 		 * 
-		 * 
+		 * ---StringIndexOutOfBoundsException: 
 		 * 
 		 * 
 		 * 

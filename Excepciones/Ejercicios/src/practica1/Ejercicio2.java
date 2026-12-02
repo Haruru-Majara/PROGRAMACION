@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.Scanner;
 
 /**
@@ -21,19 +22,20 @@ public class Ejercicio2 {
 		boolean fechaCorrecta;
 		
 		do {
-			System.out.println("Anota la fecha con este patron (dd/mm/aaaa): ");
+			System.out.println("Anota la fecha con este patron (dd/mm/aa): ");
 			fecha=sc.nextLine();
 			
 			fechaCorrecta=validarFecha(fecha);
-			
-			if(!fechaCorrecta)
+			if(fechaCorrecta)
+				System.out.println("Fecha correcta");
+			else
 				System.out.println("Fecha incorrecta");
 		}while(!fechaCorrecta);
 		
 	}
 	public static boolean validarFecha(String fecha) {
 		LocalDate hoy=LocalDate.now();
-		DateTimeFormatter patron=DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		DateTimeFormatter patron=DateTimeFormatter.ofPattern("dd/MM/yy").withResolverStyle(ResolverStyle.STRICT);
 		
 		try {
 			LocalDate fechaDada=LocalDate.parse(fecha,patron);
@@ -43,4 +45,4 @@ public class Ejercicio2 {
 			return false;
 		}
 	}
-}
+}   
