@@ -26,10 +26,10 @@ public class TodasLasExcepciones {
 		 * ---NumberFormatException: Cuando intentas comvertir un String en un número, pero su contenido no tiene un formáto númerico
 		 * 							 válido.
 		 * 
-		 * ---DateTimeParseException: aparece cuando intentas convertir una cadena de texto (String) en una fecha u hora, pero el contenido 
+		 * ---DateTimeParseException: Aparece cuando intentas convertir una cadena de texto (String) en una fecha u hora, pero el contenido 
 		 * 							  no tiene el formato esperado o no representa una fecha u hora válida.
 		 * 
-		 * 
+		 * ---NegativeArraySizeException: Aparece cuando meter una posicion negativa en un array
 		 * 
 		 * 
 		 * */

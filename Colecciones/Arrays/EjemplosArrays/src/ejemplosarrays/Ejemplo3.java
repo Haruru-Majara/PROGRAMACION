@@ -7,6 +7,7 @@ import java.util.Scanner;
  * Máximo 10 cadenas.
  * Luego las muestra.
  */
+
 public class Ejemplo3 {
 
 	public static void main(String[] args) {
@@ -27,9 +28,11 @@ public class Ejemplo3 {
 		}
 	
 		System.out.println("Cadenas leidas:");
-
+		
+		//Aqui hacemos hasta contador porque si hicieramos hasta cadenas.length
+		//saldrian las demas cadenas null
 		for(int i=0;i<cont;i++) {
-			System.out.println(cadenas[i]);
+			System.out.println(cadenas[i].substring(0,1));
 		}
 	}
 
