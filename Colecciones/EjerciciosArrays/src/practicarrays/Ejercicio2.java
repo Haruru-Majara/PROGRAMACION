@@ -35,7 +35,8 @@ public class Ejercicio2 {
 		System.out.println(" ");
 		
 		for(int i=0;i<numeros.length;i++) {
-			System.out.println("El cuadrado de: "+numeros[i]+" es: "+numeros[i]*numeros[i]);
+			//System.out.println("El cuadrado de: "+numeros[i]+" es: "+numeros[i]*numeros[i]);
+			System.out.println("El cuadrado de: "+numeros[i]+" es: "+Math.pow(numeros[i], 2));
 		}
 	}
 
