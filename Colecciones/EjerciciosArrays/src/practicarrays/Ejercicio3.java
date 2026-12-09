@@ -15,32 +15,40 @@ public class Ejercicio3 {
 		// TODO Auto-generated method stub
 		Scanner sc=new Scanner(System.in);
 		
-		int cuantos,numero,cont=0,ultimo=0;
+		int tam,numero,cont=0,ultimo=0;
 		int numeros[];
 		
 		do {
-			System.out.println("Anota cuantos numeros vas a querer meter en el array: ");
-			cuantos=sc.nextInt();
+			System.out.println("Anota cuantos numeros vas a querer leer: ");
+			tam=sc.nextInt();
 			
-			if(cuantos<=0)
+			if(tam<=0)
 				System.out.println("Tiene que ser número positivo");
 				
-		}while(cuantos<=0);
+		}while(tam<=0);
 		
-		numeros=new int[cuantos];
+		numeros=new int[tam];
 		
 		for(int i=0;i<numeros.length;i++) {
 			System.out.println("Anota numero: ");
 			numero=sc.nextInt();
 			numeros[i]=numero;
-			if(numeros.length==cuantos)
+			if(numeros.length==tam)
 				ultimo=numeros[i];
 		}
+		
+		//En lugar de poner el if dentro del for puedes hacer esto:
+		
+		/*
+		 * for (int i=0;i<tam;i++{
+		 * 		if(numeros[i]==numeros[tam-1])
+		 * 			cont++;
+		 * }
+		 */
 		
 		for(int i=0;i<numeros.length;i++) {
 			if(ultimo==numeros[i])
 				cont++;
-			
 		}
 		
 		System.out.println("El número "+ultimo+" se ha repetido "+cont+" veces.");
