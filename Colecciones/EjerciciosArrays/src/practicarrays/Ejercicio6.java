@@ -2,6 +2,8 @@ package practicarrays;
 
 import java.util.Scanner;
 
+//REPASAAAAAAAAARLOOOOOOOOOOOOOOOOOOO
+
 /**
  * EJERCICIO ARRAY DE FRECUENCIAS
  * 
@@ -17,7 +19,7 @@ public class Ejercicio6 {
 		Scanner sc = new Scanner(System.in);
 
 		int frecuencia[] = new int[10];
-		int numero;
+		int numero=0;
 
 		for (int i = 0; i < frecuencia.length; i++) {
 			// System.out.println(i);
@@ -27,10 +29,12 @@ public class Ejercicio6 {
 
 				if (numero == -1)
 					break;
-				else {
-					frecuencia[numero] += 1;
-
-				}
+				else 
+					if(numero < -1 || numero > 9)
+						System.out.println("El número tiene que ser positivo y menor que 10");
+					else
+						frecuencia[numero] += 1;
+				
 			} while (numero < 0 || numero > 9);
 		}
 
@@ -39,6 +43,21 @@ public class Ejercicio6 {
 		for (int i = 0; i < frecuencia.length; i++) {
 			System.out.println("Número " + i + ": " + frecuencia[i] + " veces");
 		}
+		
+		/*
+		while(numero!=-1){
+			do{
+				System.out.println("Anota número: ");
+				numero=sc.nextInt();
+			
+			if(numero<-1 || numero>9)
+				System.out.println("Número leido incorrecto");
+			
+			}while(numero< -1 || numero>9);
+			if(numero!=-1)
+				frecuencia[numero]++;
+		}
+		*/
 	}
 
 }
