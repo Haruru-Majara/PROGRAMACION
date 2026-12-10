@@ -36,18 +36,34 @@ public class EjemploSplit {
 		for(int i=0; i<resultado3.length;i++)
 		System.out.println(resultado3[i]);
 		
-		//EJEMPLO YA CON NUMEROS
-		String cadena4="1.73$3.14$0.12$2.7";
+		System.out.println(" ");
+		
+		/**Lee un String con varios números decimales separados por $. Transforma el String
+		en un array de doubles (usando Split) y ordénalos en orden ascendente.*/
+		
+		String cadena4="1.73$3.14$c$2.7";
 		String [] resultado4=cadena4.split("\\$");
 		
-		double cadena4N[];
+		double cadena4N[]=new double[resultado4.length];
 		
+		System.out.println("Orden normal: ");
 		for(int i=0; i<resultado4.length;i++) {
-			cadena4N[i]=Double.parseDouble(resultado4[i]);
-			System.out.println(resultado4[i]);
+			try {
+				cadena4N[i]=Double.parseDouble(resultado4[i]);
+				System.out.println(cadena4N[i]);
+			}catch(NumberFormatException e) {
+				System.out.println("Ups, esto no es un número! Lo pasamos a 0");
+				cadena4N[i]=0;
+			}
 		}
 		
-		//Arrays.sort(cadena4N);
+		System.out.println(" ");
+		Arrays.sort(cadena4N);
+		
+		System.out.println("Orden menor a mayor: ");
+		for(int i=0; i<cadena4N.length;i++) {
+			System.out.println(cadena4N[i]);
+		}
 	}
 
 }

@@ -21,8 +21,9 @@ public class Ejercicio6 {
 		int frecuencia[] = new int[10];
 		int numero=0;
 
-		for (int i = 0; i < frecuencia.length; i++) {
-			// System.out.println(i);
+		
+		while(numero!=-1) {
+			
 			do {
 				System.out.println("Di un número entre 0 y 9, -1 para salir: ");
 				numero = sc.nextInt();
@@ -37,6 +38,7 @@ public class Ejercicio6 {
 				
 			} while (numero < 0 || numero > 9);
 		}
+		
 
 		System.out.println("Esta ha sido la frecuencia con la que los numeros han salido: ");
 
