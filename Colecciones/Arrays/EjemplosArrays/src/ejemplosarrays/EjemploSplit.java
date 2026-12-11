@@ -1,11 +1,15 @@
 package ejemplosarrays;
 
 import java.util.Arrays;
+import java.util.Locale;
+import java.util.Scanner;
 
 public class EjemploSplit {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
+		Scanner sc=new Scanner(System.in);
+		sc.useLocale(Locale.ENGLISH);
 		
 		String cadena="lunes,martes,miércoles,jueves,viernes,sabado";
 		String [] resultado=cadena.split(",");
@@ -41,12 +45,14 @@ public class EjemploSplit {
 		/**Lee un String con varios números decimales separados por $. Transforma el String
 		en un array de doubles (usando Split) y ordénalos en orden ascendente.*/
 		
-		String cadena4="1.73$3.14$c$2.7";
+		String cadena4="7.5$32.14$1a.2$5$32.1$21";
 		String [] resultado4=cadena4.split("\\$");
 		
+		double numBuscar;
 		double cadena4N[]=new double[resultado4.length];
 		
 		System.out.println("Orden normal: ");
+		
 		for(int i=0; i<resultado4.length;i++) {
 			try {
 				cadena4N[i]=Double.parseDouble(resultado4[i]);
@@ -64,6 +70,15 @@ public class EjemploSplit {
 		for(int i=0; i<cadena4N.length;i++) {
 			System.out.println(cadena4N[i]);
 		}
+		
+		System.out.println("Anota un número para buscar en el array: ");
+		numBuscar=sc.nextDouble();
+		
+		int pos=Arrays.binarySearch(cadena4N, numBuscar);
+		if (pos<0)
+			System.out.println("No se ha encontrado el numero");
+		else
+			System.out.println("Se ha encontrado "+numBuscar+" en la posicion: "+pos);
 	}
 
 }

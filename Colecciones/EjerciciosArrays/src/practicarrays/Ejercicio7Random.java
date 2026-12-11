@@ -22,9 +22,11 @@ public class Ejercicio7Random {
 		
 		int numeros1[]=new int[5];
 		int numeros2[]=new int[5];
-		int cont=0,cont2=0,tamArrayDif=0;
+		int pos;
 		
-		System.out.println("ARRAY 1:");
+		
+		//En estos dos bucles lo que se quiere es con un random que es del 0-9 que saquen 5 numeros 
+		 
 		for (int i = 0; i < numeros1.length; i++) {
 			do {
 				/*
@@ -32,7 +34,6 @@ public class Ejercicio7Random {
 				numeros1[i] = sc.nextInt();
 				*/
 				numeros1[i]=r.nextInt(10);
-				System.out.println(numeros1[i]);
 				if(numeros1[i] < 0) 
 					System.out.println("El número tiene que ser positivo");
 				
@@ -40,7 +41,6 @@ public class Ejercicio7Random {
 			
 		}
 		
-		System.out.println("ARRAY 2:");
 		for (int i = 0; i < numeros2.length; i++) {
 			do {
 				/*
@@ -48,102 +48,51 @@ public class Ejercicio7Random {
 				numeros2[i] = sc.nextInt();
 				*/
 				numeros2[i]=r.nextInt(10);
-				System.out.println(numeros2[i]);
-				
 				if(numeros2[i] < 0) 
 					System.out.println("El número tiene que ser positivo");
 				
 			} while (numeros2[i]<0);
 			
 		}
-		Arrays.sort(numeros1);
-		Arrays.sort(numeros2);
 		
 		System.out.println(" ");
-		System.out.println("----NUMEROS 1 ARRAY ORDENADOS----");
+		System.out.println("----NUMEROS ARRAY 1----");
 		for(int i=0;i<numeros1.length;i++) {
 			System.out.print(numeros1[i]+" ");
 		}
 		
 		System.out.println(" ");
-		System.out.println("----NUMEROS 2 ARRAY ORDENADOS----");
+		System.out.println("----NUMEROS ARRAY 2----");
 		for(int i=0;i<numeros2.length;i++) {
 			System.out.print(numeros2[i]+" ");
 		}
 		
-		for(int i=0;i<numeros1.length;i++) {
-			if( i==numeros1.length-1 || numeros1[i]!=numeros1[i+1] )
-				for(int j=0;j<numeros2.length;j++) {
-					if(numeros1[i]==numeros2[j]) {
-						cont++;
-						break;
-					}
-				}
-		}
+		System.out.println(" ");
+		System.out.println(" ");
+		System.out.println("Los números que se repiten son: ");
 		
-		int iguales[]=new int[cont];
-		
-		cont=0;
 		for(int i=0;i<numeros1.length;i++) {
-			if( i==numeros1.length-1 || numeros1[i]!=numeros1[i+1] )
-				for(int j=0;j<numeros2.length;j++) {
-					if(numeros1[i]==numeros2[j]){
-						iguales[cont]=numeros1[i];
-						cont++;
-						break;
-					}
-				}
+			pos=buscar(numeros2,numeros1[i]);
+			if(pos!=-1)
+				System.out.println(numeros1[i]);
 		}
 		
 		System.out.println(" ");
-		System.out.println("Los números que se repiten en ambos arrays son: ");
-		
-		for(int i=0;i<iguales.length;i++) {
-			System.out.println(iguales[i]);
-		}
+		System.out.println("Los números que no solo estan en el primer array son: ");
 		
 		for(int i=0;i<numeros1.length;i++) {
-			if( i==numeros1.length-1 || numeros1[i]!=numeros1[i+1] )
-				for(int j=0;j<numeros2.length;j++) {
-					if(numeros1[i]==numeros2[j]) {
-						cont++;
-					}
-				}
+			pos=buscar(numeros2,numeros1[i]);
+			if(pos==-1)
+				System.out.println(numeros1[i]);
 		}
+	
 		
-		for(int i=0;i<numeros1.length;i++) {
-			cont2=0;
-			for(int j=0;j<numeros2.length;j++) {
-				if(numeros1[i]==numeros2[j])
-					cont2++;
-			}
-			if(cont2==0)
-				tamArrayDif+=1;
-		}
-		
-		int diferentes[]=new int[tamArrayDif];
-		
-		
-		tamArrayDif=0;
-		for(int i=0;i<numeros1.length;i++) {
-			cont2=0;
-			for(int j=0;j<numeros2.length;j++) {
-				if(numeros1[i]==numeros2[j]){
-					cont2++;
-				}
-				if(cont2==0) {
-					diferentes[tamArrayDif]=numeros1[i];
-					tamArrayDif++;
-				}
-			}
-		}
-		
-		System.out.println(" ");
-		System.out.println("Los números que solo salen en el array 1 son: ");
-		
-		for(int i=0;i<diferentes.length;i++) {
-			System.out.println(diferentes[i]);
-		}
 	}
-
+	public static int buscar(int numeros2[],int num) {
+		for(int i=0;i<numeros2.length;i++) {
+				if(numeros2[i]==num)
+					return i;
+		}
+		return -1;
+	}
 }
