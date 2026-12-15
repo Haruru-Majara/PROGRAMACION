@@ -13,26 +13,31 @@ public class Ejercicio8 {
 		Random r=new Random();
 		
 		int numeros[]=new int[10];
-		int num,numP;
+		int num,cont=0,contMax=0,numP=0;
 		
 		for(int i=0;i<numeros.length;i++) {
-			num=r.nextInt(10);
-			numeros[num]+=1;
-			numP=numeros[i];
-			if(ne)
+			num=r.nextInt(10); //numero random entre 0 y 9
+			numeros[i]=num; //se guarda el numero de random en la posicion i de numeros
+			System.out.print(numeros[i]+" "); //enseñamos todo el array con los numeros
 		}
 		
-		System.out.println("Esta ha sido la frecuencia con la que los numeros han salido: ");
-
-		for (int j = 0; j < numeros.length; j++) {
-			System.out.println("Número " + i + ": " + numeros[i] + " veces");
+		for(int i=0;i<numeros.length;i++) {
+			cont=contar(numeros,numeros[i]); //mandamos contar en la funcion cuantas veces ha salido ese numero
+			if(cont>contMax) { //si cont es mayor que contMax que es 0 ...
+				contMax=cont; //se guarda cont en contMax
+				numP=numeros[i]; // y numP pasa a ser el numero de i
+			}
 		}
-		
 		System.out.println(" ");
-
+		System.out.println("El número más repetido ha sido "+numP+" y ha salido "+contMax+" veces");
 		
-		System.out.println(" ");
-		//System.out.println("El número que más se repite es: "+numP);
 	}
-
+	public static int contar(int numeros[],int num) {
+		int cont=0;
+		for(int i=0;i<numeros.length;i++) {
+			if(numeros[i]==num)
+				cont++;
+		}
+		return cont;
+	}
 }
