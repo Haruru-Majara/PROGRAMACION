@@ -2,8 +2,6 @@ package practicarrays;
 
 import java.util.Scanner;
 
-//REPASAAAAAAAAARLOOOOOOOOOOOOOOOOOOO
-
 /**
  * EJERCICIO ARRAY DE FRECUENCIAS
  * 

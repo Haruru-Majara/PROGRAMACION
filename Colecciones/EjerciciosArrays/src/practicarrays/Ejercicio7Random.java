@@ -78,7 +78,7 @@ public class Ejercicio7Random {
 		}
 		
 		System.out.println(" ");
-		System.out.println("Los números que no solo estan en el primer array son: ");
+		System.out.println("Los números que solo estan en el primer array son: ");
 		
 		for(int i=0;i<numeros1.length;i++) {
 			pos=buscar(numeros2,numeros1[i]);

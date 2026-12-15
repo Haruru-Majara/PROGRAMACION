@@ -13,28 +13,26 @@ public class Ejercicio8 {
 		Random r=new Random();
 		
 		int numeros[]=new int[10];
-		int numP,cont=0;
+		int num,numP;
 		
 		for(int i=0;i<numeros.length;i++) {
-			numeros[i]=r.nextInt(10);
-			System.out.print(numeros[i]+" ");
+			num=r.nextInt(10);
+			numeros[num]+=1;
+			numP=numeros[i];
+			if(ne)
 		}
+		
+		System.out.println("Esta ha sido la frecuencia con la que los numeros han salido: ");
+
+		for (int j = 0; j < numeros.length; j++) {
+			System.out.println("Número " + i + ": " + numeros[i] + " veces");
+		}
+		
 		System.out.println(" ");
-		System.out.println("El número que más se repite es: ");
+
 		
-		for(int i=0;i<numeros.length;i++) {
-			cont=0;
-			numP=buscar(numeros,numeros[i]);
-			if(numP!=-1)
-				cont++;
-		}
-		
+		System.out.println(" ");
+		//System.out.println("El número que más se repite es: "+numP);
 	}
-	public static int buscar(int numeros[],int num) {
-		for(int i=0;i<numeros.length;i++) {
-			if(num==numeros[i])
-				return i;
-		}
-		return -1;
-	}
+
 }
