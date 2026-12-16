@@ -34,7 +34,7 @@ public class EjercicioExamenTemperaturas {
 		for (int i = 0; i < 10; i++) {
 			System.out.println("Anota una temperatura: ");
 			temp = r.nextDouble(20) - 10; // //10 grados a -10 (no necesitas 21 porq es double)
-			temp = Math.round(temp * 100.0) / 100.0; // para que nos de 2 decimales solo
+			temp = Math.round(temp * 10.0) / 10.0; // para que nos de 2 decimales solo
 
 			if (temp > 0) {
 				positivas[posP] = temp;
@@ -50,7 +50,7 @@ public class EjercicioExamenTemperaturas {
 		
 		//Ordenamos las temperaturas que nos han dado y las enseñamos
 		
-		Arrays.sort(positivas);
+		Arrays.sort(positivas,0,posP); //Ordenarlo como si fuera un substring
 		Arrays.sort(negativas);
 		
 		System.out.println(" ");
