@@ -38,6 +38,16 @@ public class Ejercicio2 {
 			//System.out.println("El cuadrado de: "+numeros[i]+" es: "+numeros[i]*numeros[i]);
 			System.out.println("El cuadrado de: "+numeros[i]+" es: "+Math.pow(numeros[i], 2));
 		}
+		
+		/**
+		 * Pues eso es: Math.pow sirve para las potencias, como te explicaba arriba.
+		 * 
+		 * Algunos usos típicos en ejercicios de clase:
+		 * 
+		 * Elevar al cuadrado, por ejemplo el área de un cuadrado: Math.pow(lado, 2)
+		 * Elevar al cubo, por ejemplo el volumen de un cubo: Math.pow(lado, 3)
+		 * Fórmulas con potencias, como el área de un círculo: Math.PI * Math.pow(radio, 2)
+		 * */
 	}
 
 }
